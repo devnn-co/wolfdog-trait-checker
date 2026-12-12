@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/*
+  Palette: a northern field guide. Cool snow and slate instead of the usual warm
+  cream; one colour per group so the bars read at a glance.
+*/
+@theme {
+  --color-snow: #edf1f4;
+  --color-paper: #f8fafb;
+  --color-ink: #1e2a33;
+  --color-stone: #5a6872;
+  --color-mist: #d3dce3;
+  --color-spruce: #24483f;
+  --color-spruce-deep: #183229;
+  --color-wolf: #4d6274;
+  --color-northern: #5f97b5;
+  --color-otherdog: #8a9a4e;
+  --color-alert: #9b3b2a;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-snow);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  line-height: 1.5;
+}
+
+/* The one orchestrated motion: bars grow when a result arrives. */
+.bar-fill {
+  transform-origin: left center;
+  animation: bar-grow 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-northern);
+  outline-offset: 3px;
+}

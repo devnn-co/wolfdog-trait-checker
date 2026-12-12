@@ -99,7 +99,9 @@ scripts/
     preview_augmentation.py     grid of augmented training photos
     error_analysis.py           copy every misclassified photo into reports/
     test_hard_set.py            run the model on test_photos/ and log results
-app.py             Gradio web demo
+api/main.py        FastAPI server: /api/health and /api/predict
+web/               Next.js + TypeScript + Tailwind front end
+app.py             Gradio web demo (quick local alternative)
 tests/             quick tests (no data needed)
 data/README.md     how to collect the dataset, sources and licences
 ```
@@ -127,6 +129,28 @@ frozen-backbone settings: full fine-tuning on a laptop CPU can freeze the machin
    - CPU: `python -m wolfcheck.train --epochs 10`
 4. `python scripts/error_analysis.py` and `python scripts/test_hard_set.py`
 5. `python -m wolfcheck.predict path\to\photo.jpg`, or `python app.py` for the web demo.
+
+## Web app
+
+A Next.js + TypeScript front end (`web/`) talks to a FastAPI server (`api/`)
+that wraps the trained model. Upload a photo and the page shows the verdict,
+the probability for each group, a "too close to call" state when the model is
+under 60% sure, and the limits of what the model can say.
+
+Run it in two terminals from the project root:
+
+```bash
+# Terminal 1: the model API (Python, .venv active)
+uvicorn api.main:app --reload --port 8000
+
+# Terminal 2: the web app (Node.js 20+)
+cd web
+npm install      # first time only
+npm run dev
+```
+
+Then open http://localhost:3000. The API's interactive docs are at
+http://localhost:8000/docs.
 
 ## Roadmap
 

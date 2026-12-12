@@ -3,4 +3,8 @@ torchvision>=0.17
 numpy
 pillow
 gradio>=4.0
+fastapi>=0.110
+uvicorn[standard]
+python-multipart
+httpx
 pytest
