@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Images and trained models are large; keep them out of git
+data/raw/**
+!data/raw/**/
+!data/raw/**/SOURCES*.csv
+data/processed/
+data/downloads/
+models/*.pt
+
+# Error-analysis output (copies of photos)
+reports/
+
+# Test photos collected from the web; not ours to redistribute
+test_photos/
