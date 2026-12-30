@@ -170,3 +170,11 @@ Wolf and outdoor-dog photos come from iNaturalist observers under CC0, CC BY and
 CC BY-NC licences; every photo's credit and licence is listed in the `SOURCES*.csv`
 files in `data/raw/`. Dog breed photos come from the Stanford Dogs Dataset
 (Khosla et al., 2011), built on ImageNet, for non-commercial research use.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE).
+The photos are not included and are not covered by it: each keeps its original
+licence (listed in the `SOURCES*.csv` files), and the Stanford Dogs images are
+for non-commercial research use only. Because the model is trained on that data,
+trained weights should be treated as non-commercial too.

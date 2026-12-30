@@ -18,3 +18,6 @@ reports/
 
 # Test photos collected from the web; not ours to redistribute
 test_photos/
+
+# Local notes and files from Claude, not part of the project
+Claude outputs/
