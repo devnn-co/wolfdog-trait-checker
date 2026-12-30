@@ -4,6 +4,10 @@ A computer-vision project that looks at a photo of a dog and describes how
 closely its **appearance** resembles a wolf, a northern/wolf-like breed, or
 another dog, with a confidence score.
 
+![Web app result: a Tamaskan standing in snow, classified as a northern breed (77%)](docs/screenshot.png)
+
+*Photo: [Two Socks the Tamaskan Dog](https://commons.wikimedia.org/wiki/File:Two_Socks_the_Tamaskan_Dog.jpg) by Blufawn, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons, resized and shown inside the app. This screenshot is shared under the same licence. A wolf-like breed in snow, a setting the model has historically found hard.*
+
 ## Why
 
 Shelters often label dogs as "wolfdogs" based on looks alone. A husky mix can be
